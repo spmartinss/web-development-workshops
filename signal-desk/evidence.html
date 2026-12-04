@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence | Signal Desk</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="desk.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header>
+        <div class="bar">
+            <a class="brand" href="index.html">
+                <span class="mark" aria-hidden="true">∿</span>
+                Signal Desk
+            </a>
+
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Overview</a></li>
+                    <li><a href="playbook.html">Playbook</a></li>
+                    <li><a href="evidence.html" aria-current="page">Evidence</a></li>
+                    <li><a href="handoff.html">Handoff</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <p class="eyebrow">FICTIONAL CASE RECORDS</p>
+
+        <h1 class="inside">Evidence gallery</h1>
+
+        <p class="intro wide">
+            Compare the sign-in, device and VPN records. Which detail connects
+            the new sign-in location to a familiar laptop? All times are in UTC.
+        </p>
+
+        <section class="gallery" aria-label="Case evidence">
+
+            <figure class="slide">
+                <img src="assets/identity-1152.webp"
+                     srcset="assets/identity-576.webp 576w, assets/identity-1152.webp 1152w"
+                     sizes="(max-width: 760px) 90vw, 55vw"
+                     width="1152"
+                     height="704"
+                     alt="Identity log for analyst-07. Sign-in succeeded at 09:12:03 UTC from a new location.">
+
+                <figcaption>
+                    <h2>Identity log</h2>
+
+                    <p>
+                        At 09:12:03 UTC, analyst-07 signed in successfully.
+                        The location was new for this account, which triggered
+                        the alert.
+                    </p>
+                </figcaption>
+            </figure>
+
+            <figure class="slide">
+                <img src="assets/device-1152.webp"
+                     srcset="assets/device-576.webp 576w, assets/device-1152.webp 1152w"
+                     sizes="(max-width: 760px) 90vw, 55vw"
+                     width="1152"
+                     height="704"
+                     alt="Device record at 09:12:03 UTC. LAB-LT-07 is a managed laptop seen before.">
+
+                <figcaption>
+                    <h2>Device record</h2>
+
+                    <p>
+                        The sign-in identifies LAB-LT-07, a managed laptop
+                        previously associated with analyst-07. The location
+                        had changed, but the device was familiar.
+                    </p>
+                </figcaption>
+            </figure>
+
+            <figure class="slide">
+                <img src="assets/network-1152.webp"
+                     srcset="assets/network-576.webp 576w, assets/network-1152.webp 1152w"
+                     sizes="(max-width: 760px) 90vw, 55vw"
+                     width="1152"
+                     height="704"
+                     alt="VPN record at 09:11:58 UTC. LAB-LT-07 opened a tunnel through a new gateway.">
+
+                <figcaption>
+                    <h2>VPN record</h2>
+
+                    <p>
+                        Five seconds before the sign-in, LAB-LT-07 opened a
+                        VPN tunnel. The gateway's public IP matched the IP
+                        in the identity log.
+                    </p>
+                </figcaption>
+            </figure>
+
+            <div class="controls" hidden>
+                <button type="button" id="prev">Previous</button>
+                <span id="position" aria-live="polite"></span>
+                <button type="button" id="next">Next</button>
+            </div>
+
+        </section>
+
+        <p><a href="handoff.html">Write your handoff</a></p>
+
+    </main>
+
+    <footer>
+        <span>Signal Desk</span>
+        <span>SOC analyst field guide</span>
+    </footer>
+
+</body>
+
+</html>
