@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Handoff | Signal Desk</title>
     <link rel="stylesheet" href="style.css">
-    <script src="desk.js" defer></script>
 </head>
 
 <body>
@@ -38,54 +37,68 @@
         <h1 class="inside">Shift handoff</h1>
 
         <p class="intro wide">
-            Write a short note for the analyst taking over. What does the
-            evidence explain, and what still needs to be confirmed?
+            Write a short note for the analyst taking over. Then compare
+            your reasoning with the example below the form.
         </p>
 
         <div class="split">
+
             <aside>
                 <h2>What to include</h2>
 
                 <p>
-                    Identify the account and device. Use UTC times to explain
+                    Name the account and device. Use UTC times to explain
                     how the sign-in relates to the VPN connection.
                 </p>
 
                 <p>
-                    Give the next analyst a specific action and name the
-                    person or team who can confirm the finding.
+                    Give the next analyst a specific action and identify
+                    the person or team who can confirm the finding.
                 </p>
 
                 <p><a href="evidence.html">Review the evidence</a></p>
             </aside>
 
-            <form id="worksheet">
-                <h2>Case note</h2>
+            <section>
+                <h2>Your case note</h2>
 
-                <label for="decision">Case decision</label>
-                <select id="decision" required>
-                    <option value="">Choose a decision</option>
-                    <option>Awaiting confirmation</option>
-                    <option>Escalate for investigation</option>
-                    <option>Close with justification</option>
-                </select>
+                <form>
+                    <label for="decision">Case decision</label>
+                    <select id="decision" name="decision">
+                        <option value="">Choose a decision</option>
+                        <option value="pending">Awaiting confirmation</option>
+                        <option value="escalate">Escalate for investigation</option>
+                        <option value="close">Close with justification</option>
+                    </select>
 
-                <label for="finding">Evidence and reasoning</label>
-                <textarea id="finding" rows="4" maxlength="1200" required></textarea>
+                    <label for="finding">Evidence and reasoning</label>
+                    <textarea id="finding" name="finding" rows="4" maxlength="1200"></textarea>
 
-                <label for="action">Next action and owner</label>
-                <textarea id="action" rows="3" maxlength="600" required></textarea>
+                    <label for="action">Next action and owner</label>
+                    <textarea id="action" name="action" rows="3" maxlength="600"></textarea>
 
-                <button type="submit">Generate handoff</button>
+                    <button type="reset">Clear my answers</button>
+                </form>
 
-                <p class="hint">Practice only. Your entries stay in this tab.</p>
+                <details class="example">
+                    <summary>Compare with an example handoff</summary>
 
-                <noscript>
-                    <p>Enable JavaScript to generate your handoff note.</p>
-                </noscript>
+                    <p><strong>Decision:</strong> Awaiting confirmation.</p>
 
-                <div id="result" aria-live="polite"></div>
-            </form>
+                    <p>
+                        <strong>Evidence:</strong> At 09:11:58 UTC, LAB-LT-07
+                        opened a VPN tunnel. Five seconds later, analyst-07
+                        signed in from the same public IP. The new gateway
+                        could explain the location alert.
+                    </p>
+
+                    <p>
+                        <strong>Next action:</strong> Ask the VPN gateway owner
+                        to confirm the rollout before closing the case.
+                    </p>
+                </details>
+            </section>
+
         </div>
 
     </main>
