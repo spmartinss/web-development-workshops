@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handoff | Signal Desk</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="desk.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header>
+        <div class="bar">
+            <a class="brand" href="index.html">
+                <span class="mark" aria-hidden="true">∿</span>
+                Signal Desk
+            </a>
+
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Overview</a></li>
+                    <li><a href="playbook.html">Playbook</a></li>
+                    <li><a href="evidence.html">Evidence</a></li>
+                    <li><a href="handoff.html" aria-current="page">Handoff</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <p class="eyebrow">PRACTICE WORKSHEET</p>
+
+        <h1 class="inside">Shift handoff</h1>
+
+        <p class="intro wide">
+            Write a short note for the analyst taking over. What does the
+            evidence explain, and what still needs to be confirmed?
+        </p>
+
+        <div class="split">
+            <aside>
+                <h2>What to include</h2>
+
+                <p>
+                    Identify the account and device. Use UTC times to explain
+                    how the sign-in relates to the VPN connection.
+                </p>
+
+                <p>
+                    Give the next analyst a specific action and name the
+                    person or team who can confirm the finding.
+                </p>
+
+                <p><a href="evidence.html">Review the evidence</a></p>
+            </aside>
+
+            <form id="worksheet">
+                <h2>Case note</h2>
+
+                <label for="decision">Case decision</label>
+                <select id="decision" required>
+                    <option value="">Choose a decision</option>
+                    <option>Awaiting confirmation</option>
+                    <option>Escalate for investigation</option>
+                    <option>Close with justification</option>
+                </select>
+
+                <label for="finding">Evidence and reasoning</label>
+                <textarea id="finding" rows="4" maxlength="1200" required></textarea>
+
+                <label for="action">Next action and owner</label>
+                <textarea id="action" rows="3" maxlength="600" required></textarea>
+
+                <button type="submit">Generate handoff</button>
+
+                <p class="hint">Practice only. Your entries stay in this tab.</p>
+
+                <noscript>
+                    <p>Enable JavaScript to generate your handoff note.</p>
+                </noscript>
+
+                <div id="result" aria-live="polite"></div>
+            </form>
+        </div>
+
+    </main>
+
+    <footer>
+        <span>Signal Desk</span>
+        <span>SOC analyst field guide</span>
+    </footer>
+
+</body>
+
+</html>
