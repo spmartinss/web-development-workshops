@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playbook | Signal Desk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header>
+        <div class="bar">
+            <a class="brand" href="index.html">
+                <span class="mark" aria-hidden="true">∿</span>
+                Signal Desk
+            </a>
+
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Overview</a></li>
+                    <li><a href="playbook.html" aria-current="page">Playbook</a></li>
+                    <li><a href="evidence.html">Evidence</a></li>
+                    <li><a href="handoff.html">Handoff</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <p class="eyebrow">FIELD METHOD</p>
+
+        <h1 class="inside">Triage playbook</h1>
+
+        <p class="intro wide">
+            At 09:12 UTC, analyst-07 signed in from a location the account
+            had never used. What evidence could explain the change?
+        </p>
+
+        <div class="split">
+            <aside>
+                <h2>Case brief</h2>
+
+                <p>
+                    A successful sign-in triggered a location alert. The shift
+                    lead needs to know what happened and whether the case can
+                    be closed.
+                </p>
+
+                <p class="tag">TRAINING SCENARIO</p>
+            </aside>
+
+            <section>
+                <h2>Investigation steps</h2>
+
+                <details open>
+                    <summary>Identify the trigger</summary>
+
+                    <p>
+                        Start with the identity record. The sign-in succeeded
+                        at 09:12:03 UTC. The rule flagged the location because
+                        it was new for this account.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Compare the records</summary>
+
+                    <p>
+                        The sign-in came from LAB-LT-07, a managed laptop
+                        previously associated with analyst-07. Five seconds
+                        earlier, the laptop had opened a VPN tunnel. The
+                        gateway's public IP matched the IP in the sign-in record.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Decide what remains open</summary>
+
+                    <p>
+                        The VPN gateway could explain the new location. Keep
+                        the case open and ask the gateway owner to confirm
+                        the rollout. If the owner cannot confirm it, pass the
+                        three records to the investigating analyst.
+                    </p>
+                </details>
+
+                <p><a href="evidence.html">Inspect the evidence gallery</a></p>
+            </section>
+        </div>
+
+    </main>
+
+    <footer>
+        <span>Signal Desk</span>
+        <span>SOC analyst field guide</span>
+    </footer>
+
+</body>
+
+</html>
